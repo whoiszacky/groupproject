@@ -20,7 +20,7 @@ namespace Login_Form
         {
             InitializeComponent();
         }
-        SqlConnection conn = new SqlConnection(@"Data Source=lab000000;Initial Catalog=LoginDatabase;Integrated Security=True;Trust Server Certificate=True");
+        SqlConnection conn = new SqlConnection(@"Data Source=lab000000;Initial Catalog=LoginDatabase; Integrated Security=True;Trust Server Certificate=True");
         private void InitializeComponent()
         {
             create_btn = new System.Windows.Forms.Button();
@@ -150,7 +150,7 @@ namespace Login_Form
 
         private void Form4_Load(object sender, EventArgs e)
         {
-            String querry = "SELECT * FROM test";
+            String querry = "SELECT * FROM Requirements";
             SqlDataAdapter sda = new SqlDataAdapter(querry, conn);
 
             DataTable dtable = new DataTable();
@@ -159,7 +159,7 @@ namespace Login_Form
             for (int i = 0; i < dtable.Rows.Count; i++)
             {
                 string a = dtable.Rows[i]["title"].ToString();
-                string b = dtable.Rows[i]["descript"].ToString();
+                string b = dtable.Rows[i]["description"].ToString();
                 string c = dtable.Rows[i]["role"].ToString();
                 int tester = a.Length;
 
@@ -177,35 +177,30 @@ namespace Login_Form
 
                 // Title label
                 Label projectTitle = new Label();
-                projectTitle.Text = title_input.Text;
+                projectTitle.Text = a;
                 projectTitle.Location = new Point(10, 10);
                 cardPanel.Controls.Add(projectTitle);
 
-
                 // Description label
                 Label projectDescription = new Label();
-                projectDescription.Text = description_input.Text;
+                projectDescription.Text = b;
                 projectDescription.Location = new Point(10, 30);
-                if (a.Length < 10)
-                {
-                    projectDescription.Height = 10;
-                }
-                else
-                {
-                    projectDescription.Height = a.Length;
-                }
+                projectDescription.AutoSize = false;
+                projectDescription.AutoEllipsis = true;
+                projectDescription.Width = 180; // Set the desired width for the label
+                projectDescription.Height = TextRenderer.MeasureText(projectDescription.Text, projectDescription.Font, new Size(projectDescription.Width, 0), TextFormatFlags.WordBreak).Height; // Calculate height based on text and width for text wrapping
                 cardPanel.Controls.Add(projectDescription);
 
                 // Assigned role label
                 Label assignedRole = new Label();
-                assignedRole.Text = roleInput.Text;
-                assignedRole.Location = new Point(10, tester);
+                assignedRole.Text = "Role: " + c;
+                assignedRole.Location = new Point(10, TextRenderer.MeasureText(projectDescription.Text, projectDescription.Font, new Size(projectDescription.Width, 0), TextFormatFlags.WordBreak).Height + 40);
                 cardPanel.Controls.Add(assignedRole);
 
                 // Edit button
                 System.Windows.Forms.Button editButton = new System.Windows.Forms.Button();
                 editButton.Text = "Edit";
-                editButton.Location = new Point(10, 80);
+                editButton.Location = new Point(10, TextRenderer.MeasureText(projectDescription.Text, projectDescription.Font, new Size(projectDescription.Width, 0), TextFormatFlags.WordBreak).Height + 70);
                 editButton.Click += (editSender, editEvent) =>
                 {
                     // Add edit functionality here
@@ -221,7 +216,7 @@ namespace Login_Form
                 // Delete button
                 System.Windows.Forms.Button deleteButton = new System.Windows.Forms.Button();
                 deleteButton.Text = "Delete";
-                deleteButton.Location = new Point(100, 80);
+                deleteButton.Location = new Point(100, TextRenderer.MeasureText(projectDescription.Text, projectDescription.Font, new Size(projectDescription.Width, 0), TextFormatFlags.WordBreak).Height + 70);
                 deleteButton.Click += (deleteSender, deleteEvent) =>
                 {
                     string del = projectTitle.Text;
@@ -257,31 +252,26 @@ namespace Login_Form
                 projectTitle.Location = new Point(10, 10);
                 cardPanel.Controls.Add(projectTitle);
 
-                int tester = 50 + description_input.Text.Length;
                 // Description label
                 Label projectDescription = new Label();
                 projectDescription.Text = description_input.Text;
                 projectDescription.Location = new Point(10, 30);
-                if (description_input.Text.Length < 10)
-                {
-                    projectDescription.Height = 10;
-                }
-                else
-                {
-                    projectDescription.Height = description_input.Text.Length;
-                }
+                projectDescription.AutoSize = false;
+                projectDescription.AutoEllipsis = true;
+                projectDescription.Width = 200; // Set the desired width for the label
+                projectDescription.Height = TextRenderer.MeasureText(projectDescription.Text, projectDescription.Font, new Size(projectDescription.Width, 0), TextFormatFlags.WordBreak).Height; // Calculate height based on text and width for text wrapping
                 cardPanel.Controls.Add(projectDescription);
 
                 // Assigned role label
                 Label assignedRole = new Label();
                 assignedRole.Text = roleInput.Text;
-                assignedRole.Location = new Point(10, tester);
+                assignedRole.Location = new Point(10, TextRenderer.MeasureText(projectDescription.Text, projectDescription.Font, new Size(projectDescription.Width, 0), TextFormatFlags.WordBreak).Height + 40);
                 cardPanel.Controls.Add(assignedRole);
 
                 // Edit button
                 System.Windows.Forms.Button editButton = new System.Windows.Forms.Button();
                 editButton.Text = "Edit";
-                editButton.Location = new Point(10, 80);
+                editButton.Location = new Point(10, TextRenderer.MeasureText(projectDescription.Text, projectDescription.Font, new Size(projectDescription.Width, 0), TextFormatFlags.WordBreak).Height + 70);
                 editButton.Click += (editSender, editEvent) =>
                 {
                     // Add edit functionality here
@@ -297,7 +287,7 @@ namespace Login_Form
                 // Delete button
                 System.Windows.Forms.Button deleteButton = new System.Windows.Forms.Button();
                 deleteButton.Text = "Delete";
-                deleteButton.Location = new Point(100, 80);
+                deleteButton.Location = new Point(100, TextRenderer.MeasureText(projectDescription.Text, projectDescription.Font, new Size(projectDescription.Width, 0), TextFormatFlags.WordBreak).Height + 70);
                 deleteButton.Click += (deleteSender, deleteEvent) =>
                 {
                     string del = projectTitle.Text;
@@ -311,7 +301,7 @@ namespace Login_Form
 
                 try
                 {
-                    string sqlQuery = "INSERT INTO test (title, descript, role) VALUES (@Tile, @Til, @Ti)";
+                    string sqlQuery = "INSERT INTO Requirements (title, description, role) VALUES (@Tile, @Til, @Ti)";
                     SqlCommand cmd = new SqlCommand(sqlQuery, conn);
                     cmd.Parameters.AddWithValue("@Tile", title_input.Text);
                     cmd.Parameters.AddWithValue("@Til", description_input.Text);
@@ -334,7 +324,7 @@ namespace Login_Form
 
         private void Delete_button(string se)
         {
-            string del = "DELETE FROM test WHERE title='" + se + "'";
+            string del = "DELETE FROM Requirements WHERE title='" + se + "'";
 
             SqlDataAdapter sda = new SqlDataAdapter(del, conn);
 

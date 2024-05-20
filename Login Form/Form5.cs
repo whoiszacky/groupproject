@@ -33,15 +33,15 @@ namespace Login_Form
             
             try
             {
-                String querry = "UPDATE test SET title='" + textBox1.Text + "', descript='" + richTextBox1.Text + "' WHERE title='" + memory1 + "'"; // AND descript='" + richTextBox1.Text + "'  AND descript = '" + memory2 + "'
+                String querry = "UPDATE Requirements SET title='" + textBox1.Text + "', description='" + richTextBox1.Text + "' WHERE title='" + memory1 + "'"; // AND descript='" + richTextBox1.Text + "'  AND descript = '" + memory2 + "'
                 SqlDataAdapter sda = new SqlDataAdapter(querry, conn);
 
                 DataTable dtable = new DataTable();
                 sda.Fill(dtable);
             }
-            catch 
+            catch(Exception ex) 
             {
-                MessageBox.Show("Error");
+                MessageBox.Show(ex.Message);
             }
             finally
             {
